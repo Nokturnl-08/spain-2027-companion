@@ -33,7 +33,7 @@ DEFAULT_DESTINATION = "BCN"
 DEFAULT_OUTBOUND = "2027-09-01"
 DEFAULT_RETURN = "2027-09-30"
 DEFAULT_MAX_BUDGET_AUD = 2000
-DEFAULT_MAX_STOPS = 2
+DEFAULT_MAX_STOPS = 1
 PRICE_DROP_THRESHOLD_AUD = 25
 
 AIRLINE_NAMES = {
@@ -166,6 +166,28 @@ def parse_iso_duration(duration: str) -> str:
     return f"{hours}h {mins}m"
 
 
+def serpapi_stops_param(max_stops: int) -> str:
+    # SerpApi stops enum: 0=any, 1=nonstop, 2=1 stop or fewer, 3=2 stops or fewer
+    if max_stops <= 0:
+        return "1"
+    if max_stops == 1:
+        return "2"
+    if max_stops == 2:
+        return "3"
+    return "0"
+
+
+def filter_excluded_airlines(
+    flights: list[dict[str, Any]], exclude_terms: list[str]
+) -> list[dict[str, Any]]:
+    terms = [t.strip().lower() for t in exclude_terms if t.strip()]
+    if not terms:
+        return flights
+    return [
+        f for f in flights if not any(t in str(f.get("airline", "")).lower() for t in terms)
+    ]
+
+
 def fetch_serpapi_flights(
     api_key: str,
     origin: str,
@@ -174,6 +196,7 @@ def fetch_serpapi_flights(
     ret: str,
     max_stops: int,
     max_budget_aud: int = DEFAULT_MAX_BUDGET_AUD,
+    exclude_airlines: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     params = urllib.parse.urlencode(
         {
@@ -185,7 +208,7 @@ def fetch_serpapi_flights(
             "currency": "AUD",
             "hl": "en",
             "type": "1",  # Round trip
-            "stops": str(max_stops),
+            "stops": serpapi_stops_param(max_stops),
             "api_key": api_key,
         }
     )
@@ -194,6 +217,7 @@ def fetch_serpapi_flights(
     combined = (payload.get("best_flights") or []) + (payload.get("other_flights") or [])
     results: list[dict[str, Any]] = []
     resolved_tokens = 0
+    excl = [t.strip().lower() for t in (exclude_airlines or []) if t.strip()]
 
     for item in combined:
         price = item.get("price")
@@ -207,6 +231,8 @@ def fetch_serpapi_flights(
             if name and name not in airlines:
                 airlines.append(name)
         airline_str = " / ".join(airlines) if airlines else "Multiple Airlines"
+        if excl and any(t in airline_str.lower() for t in excl):
+            continue
 
         layovers_list = item.get("layovers") or []
         stops = max(0, len(legs) - 1) if legs else len(layovers_list)
@@ -218,6 +244,12 @@ def fetch_serpapi_flights(
 
         dep_time = legs[0].get("departure_airport", {}).get("time", "") if legs else ""
         arr_time = legs[-1].get("arrival_airport", {}).get("time", "") if legs else ""
+
+        outbound_summary = (
+            f"Outbound {origin} → {destination}: {dep_time} → {arr_time}"
+            if dep_time and arr_time
+            else f"{origin} → {destination} ({outbound})"
+        )
 
         filtered_gf_url = google_flights_url(origin, destination, outbound, ret, airline=airline_str)
         exact_url = ""
@@ -235,8 +267,8 @@ def fetch_serpapi_flights(
                 "stops": stops,
                 "layovers": layover_codes,
                 "durationText": format_minutes(item.get("total_duration")),
-                "outboundSummary": f"{origin} → {destination} ({outbound}{f' · {dep_time}' if dep_time else ''})",
-                "returnSummary": f"{destination} → {origin} ({ret}{f' · arr {arr_time}' if arr_time else ''})",
+                "outboundSummary": outbound_summary,
+                "returnSummary": f"Return {destination} → {origin}: {ret}",
                 "baggageNote": "Check carry-on / checked bag inclusions on booking page",
                 "bookingUrl": exact_url or filtered_gf_url,
                 "airlineDirectUrl": airline_direct_url(airline_str),
@@ -578,6 +610,9 @@ def main(argv: list[str] | None = None) -> int:
     ret = os.environ.get("FLIGHT_RETURN_DATE", DEFAULT_RETURN)
     max_budget_aud = int(os.environ.get("FLIGHT_MAX_BUDGET_AUD", str(DEFAULT_MAX_BUDGET_AUD)))
     max_stops = int(os.environ.get("FLIGHT_MAX_STOPS", str(DEFAULT_MAX_STOPS)))
+    exclude_airlines = [
+        x.strip() for x in os.environ.get("FLIGHT_EXCLUDE_AIRLINES", "").split(",") if x.strip()
+    ]
 
     serpapi_key = os.environ.get("SERPAPI_API_KEY", "").strip()
     amadeus_id = os.environ.get("AMADEUS_CLIENT_ID", "").strip()
@@ -607,13 +642,23 @@ def main(argv: list[str] | None = None) -> int:
             provider = "serpapi"
             mode = "live"
             flights = fetch_serpapi_flights(
-                serpapi_key, origin, destination, outbound, ret, max_stops, max_budget_aud=max_budget_aud
+                serpapi_key,
+                origin,
+                destination,
+                outbound,
+                ret,
+                max_stops,
+                max_budget_aud=max_budget_aud,
+                exclude_airlines=exclude_airlines,
             )
         elif not args.demo and not args.demo_deal and amadeus_id and amadeus_secret:
             provider = "amadeus"
             mode = "live"
-            flights = fetch_amadeus_flights(
-                amadeus_id, amadeus_secret, origin, destination, outbound, ret, max_stops, env=amadeus_env
+            flights = filter_excluded_airlines(
+                fetch_amadeus_flights(
+                    amadeus_id, amadeus_secret, origin, destination, outbound, ret, max_stops, env=amadeus_env
+                ),
+                exclude_airlines,
             )
         else:
             provider = "demo"

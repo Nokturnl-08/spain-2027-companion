@@ -59,6 +59,17 @@ class TestFlightScout(unittest.TestCase):
             self.assertIn("Qatar%20Airways", saved["flights"][0]["bookingUrl"])
             self.assertIn("qatarairways.com", saved["flights"][0]["airlineDirectUrl"])
 
+    def test_excludes_unwanted_airlines_and_maps_serpapi_stops(self):
+        self.assertEqual(scout.serpapi_stops_param(1), "2")
+        self.assertEqual(scout.serpapi_stops_param(2), "3")
+        sample = [
+            {"airline": "Turkish Airlines", "priceAud": 1531},
+            {"airline": "Qatar Airways", "priceAud": 1890},
+        ]
+        filtered = scout.filter_excluded_airlines(sample, ["Turkish Airlines"])
+        self.assertEqual(len(filtered), 1)
+        self.assertEqual(filtered[0]["airline"], "Qatar Airways")
+
 
 if __name__ == "__main__":
     unittest.main()

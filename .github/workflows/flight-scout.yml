@@ -5,9 +5,17 @@ on:
     # Runs daily at 9:00 AM AEST (23:00 UTC previous day)
     - cron: "0 23 * * *"
   workflow_dispatch:
+    inputs:
+      test_discord:
+        description: "Send a test Discord ping right now (uses 0 API credits)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   scout-flights:
@@ -21,7 +29,19 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Send test Discord alert (if requested)
+        if: ${{ inputs.test_discord == true }}
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          FLIGHT_ORIGIN: SYD
+          FLIGHT_DESTINATION: BCN
+          FLIGHT_OUTBOUND_DATE: "2027-09-01"
+          FLIGHT_RETURN_DATE: "2027-09-30"
+          FLIGHT_MAX_BUDGET_AUD: "2000"
+        run: python flight_scout/scout.py --test-discord
+
       - name: Run SYD <-> BCN Flight Scout (Sept 1 - Sept 30, 2027)
+        if: ${{ inputs.test_discord != true }}
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
@@ -33,10 +53,12 @@ jobs:
           FLIGHT_OUTBOUND_DATE: "2027-09-01"
           FLIGHT_RETURN_DATE: "2027-09-30"
           FLIGHT_MAX_BUDGET_AUD: "2000"
-          FLIGHT_MAX_STOPS: "2"
+          FLIGHT_MAX_STOPS: "1"
+          FLIGHT_EXCLUDE_AIRLINES: "Turkish Airlines"
         run: python flight_scout/scout.py
 
       - name: Commit updated flight snapshot & seen store
+        if: ${{ inputs.test_discord != true }}
         run: |
           git config user.name "spain-2027-flight-scout[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,3 +69,28 @@ jobs:
           else
             echo "No changes to commit."
           fi
+
+  deploy-pages:
+    needs: scout-flights
+    if: ${{ inputs.test_discord != true }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main (including fresh flights.json)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static PWA site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy updated PWA to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

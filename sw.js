@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spain-2027-v7';
+const CACHE_NAME = 'spain-2027-v8';
 const APP_SHELL = [
   './',
   './index.html',
