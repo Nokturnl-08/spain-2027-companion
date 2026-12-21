@@ -543,8 +543,10 @@ def build_discord_payload(
     prefix = "🧪 **[TEST ALERT]** " if is_test else "🇪🇸 "
     return {
         "username": "Spain 2027 Flight Scout",
+        "avatar_url": "https://nokturnl-08.github.io/spain-2027-companion/icons/icon-192.png",
+        "allowed_mentions": {"parse": ["everyone"]},
         "content": (
-            f"{prefix}Found **{len(deals)}** new flight option(s) for "
+            f"@everyone {prefix}Found **{len(deals)}** new flight option(s) for "
             f"**{origin} ⇄ {destination} ({outbound} to {ret})** under **A${max_budget_aud:,}**!"
         ),
         "embeds": embeds,

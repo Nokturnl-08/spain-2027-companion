@@ -42,6 +42,8 @@ class TestFlightScout(unittest.TestCase):
         self.assertEqual(len(payload["embeds"]), 1)
         self.assertIn("A$1,785", payload["embeds"][0]["title"])
         self.assertIn("2027-09-01", payload["content"])
+        self.assertTrue(payload["content"].startswith("@everyone "))
+        self.assertEqual(payload["allowed_mentions"], {"parse": ["everyone"]})
 
     def test_snapshot_write_sorted(self):
         with tempfile.TemporaryDirectory() as tmp:
