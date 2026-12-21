@@ -1,0 +1,26 @@
+{
+  "name": "Spain 2027 — Road Trip Companion",
+  "short_name": "Spain 2027",
+  "description": "Interactive route map, Wise savings calculator, booking countdown, and flight scout for Spain Sept 1–30, 2027.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#120E0C",
+  "theme_color": "#120E0C",
+  "categories": ["travel", "finance", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

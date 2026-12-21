@@ -1,0 +1,49 @@
+name: Daily Spain 2027 Flight Scout
+
+on:
+  schedule:
+    # Runs daily at 9:00 AM AEST (23:00 UTC previous day)
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scout-flights:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run SYD <-> BCN Flight Scout (Sept 1 - Sept 30, 2027)
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
+          AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
+          AMADEUS_ENV: ${{ secrets.AMADEUS_ENV }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          FLIGHT_ORIGIN: SYD
+          FLIGHT_DESTINATION: BCN
+          FLIGHT_OUTBOUND_DATE: "2027-09-01"
+          FLIGHT_RETURN_DATE: "2027-09-30"
+          FLIGHT_MAX_BUDGET_AUD: "2000"
+          FLIGHT_MAX_STOPS: "2"
+        run: python flight_scout/scout.py
+
+      - name: Commit updated flight snapshot & seen store
+        run: |
+          git config user.name "spain-2027-flight-scout[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/flights.json flight_scout/seen_flights.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(flights): update daily SYD-BCN flight scan"
+            git push
+          else
+            echo "No changes to commit."
+          fi

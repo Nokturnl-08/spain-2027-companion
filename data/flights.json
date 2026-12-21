@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-12-21T10:11:25+00:00",
+  "provider": "demo",
+  "mode": "demo",
+  "route": {
+    "origin": "SYD",
+    "destination": "BCN",
+    "outboundDate": "2027-09-01",
+    "returnDate": "2027-09-30"
+  },
+  "maxBudgetAud": 2000,
+  "flights": [
+    {
+      "airline": "Qatar Airways (Sample)",
+      "priceAud": 2240,
+      "stops": 1,
+      "layovers": "DOH",
+      "durationText": "23h 45m",
+      "outboundSummary": "SYD \u2192 BCN (2027-09-01)",
+      "returnSummary": "BCN \u2192 SYD (2027-09-30)",
+      "baggageNote": "Economy Classic typically includes 25kg checked bag",
+      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Qatar%20Airways&curr=AUD",
+      "airlineDirectUrl": "https://www.qatarairways.com/en-au/homepage.html"
+    },
+    {
+      "airline": "Etihad Airways (Sample)",
+      "priceAud": 2295,
+      "stops": 1,
+      "layovers": "AUH",
+      "durationText": "24h 15m",
+      "outboundSummary": "SYD \u2192 BCN (2027-09-01)",
+      "returnSummary": "BCN \u2192 SYD (2027-09-30)",
+      "baggageNote": "Check Economy Basic vs Value for checked baggage",
+      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Etihad%20Airways&curr=AUD",
+      "airlineDirectUrl": "https://www.etihad.com/en-au/"
+    },
+    {
+      "airline": "Singapore Airlines (Sample)",
+      "priceAud": 2580,
+      "stops": 1,
+      "layovers": "SIN",
+      "durationText": "23h 20m",
+      "outboundSummary": "SYD \u2192 BCN (2027-09-01)",
+      "returnSummary": "BCN \u2192 SYD (2027-09-30)",
+      "baggageNote": "25kg checked bag included",
+      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Singapore%20Airlines&curr=AUD",
+      "airlineDirectUrl": "https://www.singaporeair.com/en_UK/au/home"
+    }
+  ]
+}
