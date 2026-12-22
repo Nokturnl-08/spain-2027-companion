@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T23:21:59+00:00",
+  "checkedAt": "2026-12-22T23:22:33+00:00",
   "provider": "serpapi",
   "mode": "live",
   "route": {
@@ -12,7 +12,7 @@
   "flights": [
     {
       "airline": "Emirates",
-      "priceAud": 2301,
+      "priceAud": 2320,
       "stops": 1,
       "layovers": "DXB",
       "durationText": "30h 40m",
@@ -35,8 +35,20 @@
       "airlineDirectUrl": "https://www.koreanair.com/au/en"
     },
     {
+      "airline": "United",
+      "priceAud": 2452,
+      "stops": 1,
+      "layovers": "SFO",
+      "durationText": "36h 00m",
+      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 10:10 \u2192 2027-09-02 14:10",
+      "returnSummary": "Return BCN \u2192 SYD: 2027-09-30",
+      "baggageNote": "Check carry-on / checked bag inclusions on booking page",
+      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20United&curr=AUD",
+      "airlineDirectUrl": ""
+    },
+    {
       "airline": "Emirates",
-      "priceAud": 2438,
+      "priceAud": 2458,
       "stops": 1,
       "layovers": "DXB",
       "durationText": "24h 40m",
@@ -48,7 +60,7 @@
     },
     {
       "airline": "Emirates",
-      "priceAud": 2438,
+      "priceAud": 2458,
       "stops": 1,
       "layovers": "DXB",
       "durationText": "34h 35m",
@@ -57,18 +69,6 @@
       "baggageNote": "Check carry-on / checked bag inclusions on booking page",
       "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Emirates&curr=AUD",
       "airlineDirectUrl": "https://www.emirates.com/au/english/"
-    },
-    {
-      "airline": "United",
-      "priceAud": 2456,
-      "stops": 1,
-      "layovers": "SFO",
-      "durationText": "36h 00m",
-      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 10:10 \u2192 2027-09-02 14:10",
-      "returnSummary": "Return BCN \u2192 SYD: 2027-09-30",
-      "baggageNote": "Check carry-on / checked bag inclusions on booking page",
-      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20United&curr=AUD",
-      "airlineDirectUrl": ""
     },
     {
       "airline": "Scoot / Singapore Airlines",
@@ -84,7 +84,7 @@
     },
     {
       "airline": "Cathay Pacific",
-      "priceAud": 2635,
+      "priceAud": 2632,
       "stops": 1,
       "layovers": "HKG",
       "durationText": "26h 30m",
@@ -96,7 +96,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2753,
+      "priceAud": 2729,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "27h 55m",
@@ -108,7 +108,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2791,
+      "priceAud": 2787,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "23h 55m",
@@ -132,7 +132,7 @@
     },
     {
       "airline": "Etihad",
-      "priceAud": 3344,
+      "priceAud": 3940,
       "stops": 1,
       "layovers": "AUH",
       "durationText": "23h 55m",
