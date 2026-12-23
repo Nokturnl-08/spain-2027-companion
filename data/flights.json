@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T23:22:33+00:00",
+  "checkedAt": "2026-12-23T23:25:05+00:00",
   "provider": "serpapi",
   "mode": "live",
   "route": {
@@ -36,7 +36,7 @@
     },
     {
       "airline": "United",
-      "priceAud": 2452,
+      "priceAud": 2449,
       "stops": 1,
       "layovers": "SFO",
       "durationText": "36h 00m",
@@ -59,18 +59,6 @@
       "airlineDirectUrl": "https://www.emirates.com/au/english/"
     },
     {
-      "airline": "Emirates",
-      "priceAud": 2458,
-      "stops": 1,
-      "layovers": "DXB",
-      "durationText": "34h 35m",
-      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 06:00 \u2192 2027-09-02 08:35",
-      "returnSummary": "Return BCN \u2192 SYD: 2027-09-30",
-      "baggageNote": "Check carry-on / checked bag inclusions on booking page",
-      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Emirates&curr=AUD",
-      "airlineDirectUrl": "https://www.emirates.com/au/english/"
-    },
-    {
       "airline": "Scoot / Singapore Airlines",
       "priceAud": 2550,
       "stops": 1,
@@ -83,8 +71,20 @@
       "airlineDirectUrl": ""
     },
     {
+      "airline": "Singapore Airlines",
+      "priceAud": 2558,
+      "stops": 1,
+      "layovers": "SIN",
+      "durationText": "31h 30m",
+      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 07:25 \u2192 2027-09-02 06:55",
+      "returnSummary": "Return BCN \u2192 SYD: 2027-09-30",
+      "baggageNote": "Check carry-on / checked bag inclusions on booking page",
+      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Singapore%20Airlines&curr=AUD",
+      "airlineDirectUrl": "https://www.singaporeair.com/en_UK/au/home"
+    },
+    {
       "airline": "Cathay Pacific",
-      "priceAud": 2632,
+      "priceAud": 2630,
       "stops": 1,
       "layovers": "HKG",
       "durationText": "26h 30m",
@@ -96,7 +96,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2729,
+      "priceAud": 2720,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "27h 55m",
@@ -108,7 +108,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2787,
+      "priceAud": 2776,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "23h 55m",
@@ -120,7 +120,7 @@
     },
     {
       "airline": "Virgin Australia / Qatar Airways",
-      "priceAud": 2860,
+      "priceAud": 2859,
       "stops": 1,
       "layovers": "DOH",
       "durationText": "23h 40m",
@@ -132,7 +132,7 @@
     },
     {
       "airline": "Etihad",
-      "priceAud": 3940,
+      "priceAud": 3216,
       "stops": 1,
       "layovers": "AUH",
       "durationText": "23h 55m",
