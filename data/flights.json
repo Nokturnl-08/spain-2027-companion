@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T23:25:05+00:00",
+  "checkedAt": "2026-12-24T23:26:31+00:00",
   "provider": "serpapi",
   "mode": "live",
   "route": {
@@ -59,6 +59,18 @@
       "airlineDirectUrl": "https://www.emirates.com/au/english/"
     },
     {
+      "airline": "Emirates",
+      "priceAud": 2458,
+      "stops": 1,
+      "layovers": "DXB",
+      "durationText": "34h 35m",
+      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 06:00 \u2192 2027-09-02 08:35",
+      "returnSummary": "Return BCN \u2192 SYD: 2027-09-30",
+      "baggageNote": "Check carry-on / checked bag inclusions on booking page",
+      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Emirates&curr=AUD",
+      "airlineDirectUrl": "https://www.emirates.com/au/english/"
+    },
+    {
       "airline": "Scoot / Singapore Airlines",
       "priceAud": 2550,
       "stops": 1,
@@ -72,7 +84,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2558,
+      "priceAud": 2567,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "31h 30m",
@@ -96,7 +108,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2720,
+      "priceAud": 2731,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "27h 55m",
@@ -108,7 +120,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2776,
+      "priceAud": 2788,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "23h 55m",
