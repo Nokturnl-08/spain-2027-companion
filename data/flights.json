@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28T23:27:51+00:00",
+  "checkedAt": "2026-12-29T23:21:21+00:00",
   "provider": "serpapi",
   "mode": "live",
   "route": {
@@ -24,7 +24,7 @@
     },
     {
       "airline": "United",
-      "priceAud": 2445,
+      "priceAud": 2448,
       "stops": 1,
       "layovers": "SFO",
       "durationText": "36h 00m",
@@ -84,7 +84,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2567,
+      "priceAud": 2566,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "31h 30m",
@@ -96,7 +96,7 @@
     },
     {
       "airline": "Cathay Pacific",
-      "priceAud": 2627,
+      "priceAud": 2629,
       "stops": 1,
       "layovers": "HKG",
       "durationText": "26h 30m",
@@ -108,7 +108,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2730,
+      "priceAud": 2729,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "27h 55m",
@@ -120,7 +120,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2788,
+      "priceAud": 2789,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "23h 55m",
