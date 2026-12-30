@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-29T23:21:21+00:00",
+  "checkedAt": "2026-12-30T23:47:13+00:00",
   "provider": "serpapi",
   "mode": "live",
   "route": {
@@ -12,7 +12,7 @@
   "flights": [
     {
       "airline": "Emirates",
-      "priceAud": 2320,
+      "priceAud": 2319,
       "stops": 1,
       "layovers": "DXB",
       "durationText": "30h 40m",
@@ -24,7 +24,7 @@
     },
     {
       "airline": "United",
-      "priceAud": 2448,
+      "priceAud": 2446,
       "stops": 1,
       "layovers": "SFO",
       "durationText": "36h 00m",
@@ -35,20 +35,8 @@
       "airlineDirectUrl": ""
     },
     {
-      "airline": "Korean Air",
-      "priceAud": 2449,
-      "stops": 1,
-      "layovers": "ICN",
-      "durationText": "30h 15m",
-      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 20:55 \u2192 2027-09-02 19:10",
-      "returnSummary": "Return BCN \u2192 SYD: 2027-09-30",
-      "baggageNote": "Check carry-on / checked bag inclusions on booking page",
-      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Korean%20Air&curr=AUD",
-      "airlineDirectUrl": "https://www.koreanair.com/au/en"
-    },
-    {
       "airline": "Emirates",
-      "priceAud": 2458,
+      "priceAud": 2457,
       "stops": 1,
       "layovers": "DXB",
       "durationText": "24h 40m",
@@ -60,7 +48,7 @@
     },
     {
       "airline": "Emirates",
-      "priceAud": 2458,
+      "priceAud": 2457,
       "stops": 1,
       "layovers": "DXB",
       "durationText": "34h 35m",
@@ -71,8 +59,32 @@
       "airlineDirectUrl": "https://www.emirates.com/au/english/"
     },
     {
+      "airline": "Korean Air",
+      "priceAud": 2524,
+      "stops": 1,
+      "layovers": "ICN",
+      "durationText": "30h 15m",
+      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 20:55 \u2192 2027-09-02 19:10",
+      "returnSummary": "Return BCN \u2192 SYD: 2027-09-30",
+      "baggageNote": "Check carry-on / checked bag inclusions on booking page",
+      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Korean%20Air&curr=AUD",
+      "airlineDirectUrl": "https://www.koreanair.com/au/en"
+    },
+    {
+      "airline": "Cathay Pacific",
+      "priceAud": 2528,
+      "stops": 1,
+      "layovers": "HKG",
+      "durationText": "26h 30m",
+      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 14:05 \u2192 2027-09-02 08:35",
+      "returnSummary": "Return BCN \u2192 SYD: 2027-09-30",
+      "baggageNote": "Check carry-on / checked bag inclusions on booking page",
+      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Cathay%20Pacific&curr=AUD",
+      "airlineDirectUrl": "https://www.cathaypacific.com/cx/en_AU.html"
+    },
+    {
       "airline": "Scoot / Singapore Airlines",
-      "priceAud": 2558,
+      "priceAud": 2550,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "25h 55m",
@@ -84,7 +96,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2566,
+      "priceAud": 2553,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "31h 30m",
@@ -95,20 +107,8 @@
       "airlineDirectUrl": "https://www.singaporeair.com/en_UK/au/home"
     },
     {
-      "airline": "Cathay Pacific",
-      "priceAud": 2629,
-      "stops": 1,
-      "layovers": "HKG",
-      "durationText": "26h 30m",
-      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 14:05 \u2192 2027-09-02 08:35",
-      "returnSummary": "Return BCN \u2192 SYD: 2027-09-30",
-      "baggageNote": "Check carry-on / checked bag inclusions on booking page",
-      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Cathay%20Pacific&curr=AUD",
-      "airlineDirectUrl": "https://www.cathaypacific.com/cx/en_AU.html"
-    },
-    {
       "airline": "Singapore Airlines",
-      "priceAud": 2729,
+      "priceAud": 2722,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "27h 55m",
@@ -120,7 +120,7 @@
     },
     {
       "airline": "Singapore Airlines",
-      "priceAud": 2789,
+      "priceAud": 2783,
       "stops": 1,
       "layovers": "SIN",
       "durationText": "23h 55m",
@@ -143,16 +143,16 @@
       "airlineDirectUrl": "https://www.virginaustralia.com/au/en/"
     },
     {
-      "airline": "Qatar Airways",
-      "priceAud": 2869,
+      "airline": "Virgin Australia / Qatar Airways",
+      "priceAud": 2859,
       "stops": 1,
       "layovers": "DOH",
-      "durationText": "24h 55m",
-      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 21:45 \u2192 2027-09-02 14:40",
+      "durationText": "24h 45m",
+      "outboundSummary": "Outbound SYD \u2192 BCN: 2027-09-01 21:55 \u2192 2027-09-02 14:40",
       "returnSummary": "Return BCN \u2192 SYD: 2027-09-30",
       "baggageNote": "Check carry-on / checked bag inclusions on booking page",
-      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Qatar%20Airways&curr=AUD",
-      "airlineDirectUrl": "https://www.qatarairways.com/en-au/homepage.html"
+      "bookingUrl": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20SYD%20on%202027-09-01%20through%202027-09-30%20on%20Virgin%20Australia&curr=AUD",
+      "airlineDirectUrl": "https://www.virginaustralia.com/au/en/"
     }
   ]
 }
